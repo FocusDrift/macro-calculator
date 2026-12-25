@@ -15,36 +15,38 @@
 --bg:light-dark(#fff,#1c0711);--ink:light-dark(#2b0717,#fdeef3);--soft:light-dark(#6d4a59,#cfaebc);--line:light-dark(#e6d5dc,#4b2436);
 --biet:light-dark(#5e1238,#ffd3e0);--opbiet:light-dark(#fff,#3a0a22);--veld:light-dark(#f8eef2,#32131f);--rand:light-dark(#a98495,#8a5c70);
 --tafel:light-dark(#fad5df,#3a0f24);--box:light-dark(#5e1238,#8a2a58);--vak:light-dark(#7d2f55,#a24470);
---balk:light-dark(#5e1238,#6f1c45);
+--kol:168px;--balk:light-dark(#5e1238,#6f1c45);
 --p:#ff8e72;--c:#ffc83d;--f:#a9c65b;--opvak:#2b0717;--fout:light-dark(#b3171f,#ff9f98)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
+/* Op elk element: apps die de tekst via html vergroten, doen dat anders ongelijk */
+*{box-sizing:border-box;min-width:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
+body{margin:0;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2{margin:0;font-weight:800;line-height:1.05;text-wrap:balance}
-h1{font-size:30px;font-stretch:112%;letter-spacing:-.02em}
-h2{font-size:21px;font-stretch:108%;letter-spacing:-.01em}
+h1{font-size:25px;font-stretch:104%;letter-spacing:-.015em;line-height:1.12}
+h2{font-size:19px;font-stretch:104%;letter-spacing:-.005em}
 p{margin:0;max-width:62ch}
-small,.soft{color:var(--soft);font-size:14px;line-height:1.4}
+small,.soft{color:var(--soft);font-size:15px;line-height:1.4}
 a{color:var(--biet);font-weight:600;text-underline-offset:3px}
 :focus-visible,.opts label:has(:focus-visible){outline:3px solid var(--c);outline-offset:2px}
-.row input:focus-visible,select:focus-visible{outline-color:var(--biet);outline-offset:0}
+.val:focus-within,select:focus-visible{outline:3px solid var(--biet);outline-offset:0}.val input:focus-visible{outline:none}
 
 /* Formulier: één regel per gegeven, waarde en eenheid rechts */
 .form{padding:20px 16px 36px}
-.form section{margin-top:22px}
+.form section{margin-top:22px}#gegevens h2{margin-bottom:8px}
 .goals{margin-top:34px!important}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:4px 0;border-bottom:1px solid var(--line);font-weight:600}
-.row>span:first-child{flex:1}
-.val{display:flex;align-items:center;gap:10px;flex:none}
-.val em{width:62px;font-size:15px;font-style:normal;font-weight:400;color:var(--soft)}
-input[type=text],select{font:700 18px/1.2 Archivo,sans-serif;height:46px;color:var(--ink);background:var(--veld);border:1.5px solid var(--rand);border-radius:10px}
-input[type=text]{width:92px;padding:0 12px;text-align:right;font-variant-numeric:tabular-nums}
-input[aria-invalid=true]{border:2px solid var(--fout)}
-select{width:100%;padding:0 40px 0 12px;font-size:17px;appearance:none;text-overflow:ellipsis;background:var(--veld);cursor:pointer}
+.row>span:first-child{flex:1 1 100px}
+/* Het veld is één kader rond invoer en eenheid, zodat beide mogen groeien */
+.val,select,.row .seg{min-height:46px;border:1.5px solid var(--rand);border-radius:10px;background:var(--veld)}
+.val{display:flex;align-items:stretch;flex:none;width:var(--kol);cursor:text}
+.val em{flex:none;min-width:53px;padding:0 6px 0 8px;align-self:center;font-style:normal;font-size:15px;font-weight:400;color:var(--soft)}
+input[type=text],select{font:600 17px/1.2 Archivo,sans-serif;display:block;width:100%;margin:0;color:var(--ink)}
+input[type=text]{flex:1;padding:0 0 0 12px;border:0;border-radius:9px;background:none;text-align:right;font-variant-numeric:tabular-nums}
+.val:has([aria-invalid=true]){border-color:var(--fout);box-shadow:inset 0 0 0 1px var(--fout)}
+select{padding:10px 30px 10px 12px;font-size:16px;appearance:none;text-overflow:ellipsis;cursor:pointer}
 .pick{position:relative;display:block}
-.pick::after{content:"";position:absolute;right:17px;top:16px;width:8px;height:8px;border:solid var(--biet);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
+.pick::after{content:"";position:absolute;right:14px;top:50%;margin-top:-7px;width:8px;height:8px;border:solid var(--biet);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
 .stackrow{display:block;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600}.stackrow .pick{margin-top:8px}
 .note{margin-top:14px;padding:12px 14px;border-radius:10px;background:var(--veld);font-size:15px}.note:empty{display:none}
 #ferr{background:none;padding:0;color:var(--fout);font-weight:600}
@@ -57,20 +59,21 @@ fieldset{border:0;padding:0;margin:0}legend,.lb{padding:0;font-weight:600}
 .opts input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .opts small{display:block;font-weight:400;margin-top:3px}
 .seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);padding:3px;border-radius:12px;background:var(--veld)}
-.seg label{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 12px;border-radius:9px;text-align:center}
+.seg label{display:flex;flex-direction:column;justify-content:center;min-height:44px;padding:5px 4px;border-radius:9px;text-align:center}
 .seg small{font-size:14px;font-variant-numeric:tabular-nums}
 .seg label:has(:checked){background:var(--biet);color:var(--opbiet)}.seg label:has(:checked) small{color:inherit}
-.row .seg{flex:none;width:196px}
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
-.tiles label{min-height:88px;padding:12px 40px 12px 12px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--rand)}
+.row .seg{flex:none;width:var(--kol);padding:0;overflow:hidden}
+.row .seg label{min-height:0;padding:0 4px;border-radius:0}.row .seg label+label{border-left:1.5px solid var(--rand)}
+.tiles{display:grid;gap:8px;margin-top:12px}
+.tiles label{display:flex;flex-direction:column;justify-content:center;min-height:58px;padding:8px 46px 8px 14px;border-radius:12px;box-shadow:inset 0 0 0 1.5px var(--rand)}
 .tiles label:has(:checked){background:var(--biet);color:var(--opbiet);box-shadow:none}.tiles label:has(:checked) small{color:inherit}
 .tiles label::after,.tick input{flex:none;width:22px;height:22px;border-radius:6px;box-shadow:inset 0 0 0 2px var(--soft)}
-.tiles label::after{content:"";position:absolute;right:11px;top:11px}
+.tiles label::after{content:"";position:absolute;right:14px;top:50%;margin-top:-11px}
 .tick input{appearance:none;margin:0;cursor:pointer}
 .tiles label:has(:checked)::after{background:var(--opbiet);box-shadow:none}
 .tick input:checked{background:var(--biet);box-shadow:none}
 .tiles label:has(:checked)::before,.tick input:checked::before{content:"";position:absolute;z-index:1;width:6px;height:11px;border:solid var(--biet);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
-.tiles label:has(:checked)::before{right:19px;top:15px}
+.tiles label:has(:checked)::before{right:22px;top:50%;margin-top:-8px}
 .tick input{position:relative}.tick input:checked::before{left:8px;top:4px;border-color:var(--opbiet)}
 #tempo{margin-top:22px}#tempo .seg{margin-top:8px}
 
@@ -79,22 +82,22 @@ fieldset{border:0;padding:0;margin:0}legend,.lb{padding:0;font-weight:600}
 .res .in{max-width:540px;margin:auto;container-type:inline-size}
 .res .soft,.res small{color:light-dark(#6a2f49,#f0c3d3)}
 .res .seg{margin:14px 0 4px;background:light-dark(#fff8,#0004)}
-.big{margin-top:12px;font-size:min(13.6cqw,84px);white-space:nowrap;font-weight:800;font-stretch:118%;line-height:.95;letter-spacing:-.045em;font-variant-numeric:tabular-nums}.big:empty{display:none}
-.big small{margin-left:8px;color:inherit;font-size:17px;font-weight:600;font-stretch:100%;letter-spacing:0}
-#box{position:relative;height:300px;margin:20px 0 0;padding:0;list-style:none;border:8px solid var(--box);border-radius:30px;background:var(--box)}
+.big{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 8px;margin-top:14px;font-size:min(11cqw,60px);font-weight:800;font-stretch:108%;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.big:empty{display:none}
+.big small{color:inherit;line-height:1.2;font-size:16px;font-weight:600;font-stretch:100%;letter-spacing:0}
+#box{position:relative;display:grid;gap:6px;min-height:260px;margin:16px 0 0;padding:3px;list-style:none;border:8px solid var(--box);border-radius:30px;background:var(--box);transition:grid-template .35s cubic-bezier(.2,.8,.2,1)}
 #box::before,#box::after{content:"";position:absolute;top:50%;width:7px;height:76px;margin-top:-38px;background:var(--box)}
 #box::before{left:-14px;border-radius:7px 0 0 7px}#box::after{right:-14px;border-radius:0 7px 7px 0}
-#box li{position:absolute;left:calc(var(--x)*1% + 3px);top:calc(var(--y)*1% + 3px);width:calc(var(--w)*1% - 6px);height:calc(var(--h)*1% - 6px);container-type:size;border-radius:19px;background:var(--k);color:var(--opvak);overflow:hidden;transition:left .35s,top .35s,width .35s,height .35s,background-color .35s;transition-timing-function:cubic-bezier(.2,.8,.2,1)}
+#box li{container-type:inline-size;display:grid;border-radius:19px;background:var(--k);color:var(--opvak);transition:background-color .35s}
 #box .leeg{background:var(--vak);color:#fff}
-#box div{display:flex;flex-direction:column;justify-content:space-between;height:100%;padding:11px 13px}
-#box span{font-weight:600;line-height:1.15}
-#box b{margin-top:auto;margin-bottom:6px;font-size:min(29cqw,40cqh,76px);font-weight:800;font-stretch:104%;line-height:.95;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}
+#box div{display:flex;flex-direction:column;justify-content:space-between;gap:6px;padding:11px 13px}
+#box p{font-size:15px;font-weight:600;line-height:1.2;hyphens:auto}
+#box p span{display:block}#box .pct{font-weight:400}
+#box b{font-size:min(24cqw,34px);font-weight:800;font-stretch:100%;line-height:1;letter-spacing:-.025em;font-variant-numeric:tabular-nums}
 #box b i{margin-left:.12em;font-style:normal;font-size:.5em;letter-spacing:0}
 #box .leeg b{display:none}
-@container (max-width:124px){#box span{font-stretch:78%;font-size:15px}}
-@container (max-width:100px){#box div{padding-inline:9px}#box span{font-stretch:68%;font-size:14px}}
-@container (max-height:92px){#box .pct{display:none}#box div{padding-block:9px}}
-.facts{margin:18px 0 0}.facts div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid light-dark(#5e123830,#ffd3e033)}.facts dt{flex:none}.facts dd{margin:0;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+@container (max-width:124px){#box div{padding-inline:10px}#box p{font-stretch:80%}}
+@container (max-width:100px){#box p{font-stretch:68%}}
+.facts{margin:18px 0 0}.facts div{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;padding:9px 0;border-top:1px solid light-dark(#5e123830,#ffd3e033)}.facts dd{margin:0 0 0 auto;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
 #sub{margin-top:12px}.res .note{background:light-dark(#fff,#1c0711)}
 
 /* Uitleg */
@@ -103,32 +106,35 @@ details{border-bottom:1px solid var(--line)}details[open]{padding-bottom:20px}
 summary{display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:700;font-size:17px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
 summary::after{content:"";flex:none;width:9px;height:9px;margin:0 6px;border:solid var(--biet);border-width:0 2.5px 2.5px 0;transform:translateY(-2px) rotate(45deg)}[open]>summary::after{transform:translateY(3px) rotate(225deg)}
 #dt{margin-top:14px}#dt summary{font-size:16px;font-weight:600}
-#dt .row .pick{width:168px}
+#dt .row:last-child{border:0}
+#dt .row .pick{flex:none;width:var(--kol)}
 table{border-collapse:collapse;width:100%;margin-bottom:8px;font-variant-numeric:tabular-nums}
-#cmp th,#cmp td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}#cmp th:first-child,#cmp td:first-child{text-align:left;padding-left:0}
+#cmp th,#cmp td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}#cmp th:first-child,#cmp td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere;hyphens:auto}
 #cmp th{font-size:14px;vertical-align:bottom}#cmp td:nth-child(2){font-weight:700}
 ol,ul{margin:0;padding:0;list-style:none}
 ol li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}ol b{font-size:18px;text-align:right;white-space:nowrap}ol small{grid-column:1/-1}
 .src{display:grid;gap:18px}
 
 /* Vaste balk op gsm */
-#bar{position:fixed;z-index:2;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:0;background:var(--balk);color:#fff;font:600 16px/1.3 Archivo,sans-serif;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility .2s}
+#bar{position:fixed;z-index:2;inset:auto 0 0;display:flex;justify-content:space-between;align-items:center;gap:14px;width:100%;min-height:68px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));border:0;background:var(--balk);color:#fff;font:600 15px/1.3 Archivo,sans-serif;text-align:left;cursor:pointer;transition:transform .2s cubic-bezier(.2,.8,.2,1),visibility .2s}
 #bar *{pointer-events:none}/* anders mist een tik net na het typen */
 #bar b{flex:none;padding:12px 16px;border-radius:10px;background:#fff;color:#2b0717;font-weight:700}
 #bar.off{transform:translateY(100%);visibility:hidden}
-#bar strong{display:block;font-size:22px;font-weight:800;font-stretch:112%;letter-spacing:-.02em;line-height:1.1}
-#bar i{display:inline-block;margin-right:12px;font-style:normal;font-variant-numeric:tabular-nums}#bar i::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:var(--k)}
+#bar strong{display:block;font-size:19px;font-weight:800;font-stretch:104%;letter-spacing:-.02em;line-height:1.1}
+#bar i{display:inline-block;white-space:nowrap;margin-right:12px;font-style:normal;font-variant-numeric:tabular-nums}#bar i::before{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;border-radius:3px;background:var(--k)}
 
+@media(max-width:350px){select{font-stretch:84%}}
+@media(min-width:560px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:680px){.form,.more{padding-inline:32px}}
 @media(max-width:899px){body{padding-bottom:88px}}
 @media(min-width:900px){#bar{display:none}
-h1{font-size:42px}
+h1{font-size:34px}#box b{font-size:min(24cqw,52px)}
 main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .form{width:100%;max-width:620px;justify-self:end;padding-block:40px 48px}
 .res{padding:44px 40px}.res .in{position:sticky;top:32px;margin:0;width:100%}
-#box{height:440px}.tiles label{min-height:68px}
+#box{min-height:400px}
 .more{padding-top:24px}.more details,.more>p{max-width:760px}}
-@media(prefers-reduced-motion:reduce){#bar,#box li{transition:none}}
+@media(prefers-reduced-motion:reduce){#bar,#box,#box li{transition:none}}
 </style></head><body>
 <main>
 <div class="form"><h1>Calorieën en macro’s op maat van je doel</h1>
@@ -138,15 +144,15 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 <label class="row"><span>Lengte</span><span class="val"><input type="text" inputmode="decimal" id="cm" autocomplete="off"><em>cm</em></span></label>
 <label class="row"><span>Gewicht</span><span class="val"><input type="text" inputmode="decimal" id="kg" autocomplete="off"><em>kg</em></span></label>
 <div id="est">
-<label class="row"><span>Sport per week<small style="display:block;font-weight:400">Tijd dat je echt beweegt, of 0</small></span><span class="val"><input type="text" inputmode="decimal" id="hrs" autocomplete="off"><em>uur</em></span></label>
-<label class="stackrow">Je dag zonder sport<span class="pick"><select id="job"><option value="">Kies wat het best past</option><option value="1.4">Zittend werk, weinig stappen</option><option value="1.5">Zittend werk, dagelijks een uur wandelen</option><option value="1.6">Vooral staand of rondlopend werk</option><option value="1.9">Zwaar fysiek werk</option></select></span></label></div>
+<label class="row"><span>Sport per week<small style="display:block;font-weight:400">Echte beweegtijd, of&nbsp;0</small></span><span class="val"><input type="text" inputmode="decimal" id="hrs" autocomplete="off"><em>uur</em></span></label>
+<label class="stackrow">Je dag zonder sport<span class="pick"><select id="job"><option value="">Kies wat het best past</option><option value="1.4">Zittend werk, weinig stappen</option><option value="1.5">Zittend, 1 uur wandelen per dag</option><option value="1.6">Vooral staand of rondlopend werk</option><option value="1.9">Zwaar fysiek werk</option></select></span></label></div>
 <div id="real" hidden>
 <label class="row"><span>Startgewicht</span><span class="val"><input type="text" inputmode="decimal" id="kg0" autocomplete="off"><em>kg</em></span></label>
 <label class="row"><span>Aantal weken</span><span class="val"><input type="text" inputmode="decimal" id="wk" autocomplete="off"><em>weken</em></span></label>
-<label class="row"><span>Gemiddeld gegeten</span><span class="val"><input type="text" inputmode="numeric" id="eat" autocomplete="off"><em>kcal/dag</em></span></label>
+<label class="row"><span>Gegeten per dag</span><span class="val"><input type="text" inputmode="numeric" id="eat" autocomplete="off"><em>kcal</em></span></label>
 <p class="soft" style="margin-top:10px">Vul in wat je echt at, niet je doel. Reken de eerste week liefst niet mee: dan verlies je vooral vocht.</p></div>
 <p class="note" id="ferr" role="status"></p>
-<label class="tick"><input type="checkbox" id="mr"><span>Ik hield minstens 3 weken mijn gewicht en calorieën bij<small>Dan rekenen we met je echte verbruik. Dat is nauwkeuriger.</small></span></label></section>
+<label class="tick"><input type="checkbox" id="mr"><span>Ik hield mijn gewicht en calorieën bij<small>Minstens 3 weken? Dan rekenen we nauwkeuriger, met je echte verbruik.</small></span></label></section>
 <section class="goals"><fieldset><legend><h2>Je doel</h2></legend><p class="soft" style="margin-top:4px">Kies er één of combineer.</p><div class="opts tiles">
 <label><input type="checkbox" id="gF" checked>Vet verliezen<small>Kracht en spieren behouden</small></label>
 <label><input type="checkbox" id="gM">Spieren opbouwen<small>Vlot aankomen toegelaten</small></label>
@@ -160,7 +166,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 <div class="opts seg" id="ph" role="group" aria-label="Fase" hidden><label><input type="radio" name="ph" id="ph1" checked>Fase 1<small>Eerst vet verliezen</small></label><label><input type="radio" name="ph" id="ph2">Fase 2<small>Daarna lean bulk</small></label></div>
 <p class="big" id="kc"></p>
 <ul id="box" aria-label="Macro’s per dag. Hoe groter het vak, hoe meer calorieën.">
-<li style="--k:var(--p)"><div><span>Eiwitten</span><b></b><span class="pct"></span></div></li><li style="--k:var(--c)"><div><span>Koolhydraten</span><b></b><span class="pct"></span></div></li><li style="--k:var(--f)"><div><span>Vetten</span><b></b><span class="pct"></span></div></li></ul>
+<li style="--k:var(--p)"><div><p><span>Eiwitten</span><span class="pct"></span></p><b></b></div></li><li style="--k:var(--c)"><div><p><span>Koolhydraten</span><span class="pct"></span></p><b></b></div></li><li style="--k:var(--f)"><div><p><span>Vetten</span><span class="pct"></span></p><b></b></div></li></ul>
 <dl class="facts" id="facts"></dl><p class="soft" id="sub"></p><p class="note" id="warn" role="status"></p></div></section>
 </main>
 <div class="more">
@@ -203,15 +209,15 @@ function goal(){const f=$('gF').checked,m=$('gM').checked,l=$('gL').checked,h=$(
  else k=f?'F':m?'M':l?'L':'H';
  return{k,c,two}}
 // Grootste macro links over de volle hoogte, de andere twee rechts onder elkaar. Vlak = aandeel in kcal.
-function box(v,g){const s=v.reduce((a,b)=>a+b,0),u=(s?v.map(x=>x/s):[.27,.48,.25]),big=u[1]>=Math.max(...u)?1:u.indexOf(Math.max(...u)),rest=[0,1,2].filter(i=>i!==big),W=Math.min(.66,u[big])*100,H=Math.min(.76,Math.max(.24,u[rest[0]]/(1-u[big])))*100;
- const pos={[big]:[0,0,W,100],[rest[0]]:[W,0,100-W,H],[rest[1]]:[W,H,100-W,100-H]};
- [...$('box').children].forEach((e,i)=>{['x','y','w','h'].forEach((n,j)=>e.style.setProperty('--'+n,pos[i][j].toFixed(2)));e.classList.toggle('leeg',!s);e.querySelector('b').innerHTML=s?`${g[i]}<i>g</i>`:'';e.querySelector('.pct').textContent=s?Math.round(u[i]*100)+'%':''})}
+function box(v,g){const s=v.reduce((a,b)=>a+b,0),u=(s?v.map(x=>x/s):[.27,.48,.25]),big=u[1]>=Math.max(...u)?1:u.indexOf(Math.max(...u)),rest=[0,1,2].filter(i=>i!==big),W=Math.min(.66,u[big])*100,H=Math.min(.74,Math.max(.26,u[rest[0]]/(1-u[big])))*100,B=$('box').style;
+ B.gridTemplateColumns=`minmax(0,${W.toFixed(1)}fr) minmax(0,${(100-W).toFixed(1)}fr)`;B.gridTemplateRows=`${H.toFixed(1)}fr ${(100-H).toFixed(1)}fr`;
+ [...$('box').children].forEach((e,i)=>{e.style.gridArea=i===big?'1/1/3/2':i===rest[0]?'1/2/2/3':'2/2/3/3';e.classList.toggle('leeg',!s);e.querySelector('b').innerHTML=s?`${g[i]}<i>g</i>`:'';e.querySelector('.pct').textContent=s?Math.round(u[i]*100)+'%':''})}
 function calc(){
  const{k,c,two}=goal();let g=G[k];const w=num('kg'),h=num('cm'),y=num('yr'),ti=[0,1,2].find(i=>$('t'+i).checked)??1;
  set('combo',c);$('tempo').hidden=!!g.a&&!g.a[1];$('ph').hidden=!two;$('real').hidden=!$('mr').checked;$('est').hidden=$('mr').checked;set('tl',g.r?'Tempo: gewichtsverlies per week':'Tempo: kcal tegenover je onderhoud');
  
  [0,1,2].forEach(i=>set('s'+i,g.r&&w>=35&&w<=300?nl(w*g.r[i]/100+1e-9,2)+' kg':g.l((g.r||g.a)[i])));
- const real=$('mr').checked,need=[['sm','geslacht',$('sm').checked||$('sv').checked],['kg','gewicht'],['cm','lengte'],['yr','leeftijd'],...(real?[['kg0','startgewicht'],['wk','aantal weken'],['eat','gegeten calorieën']]:[['job','je dag zonder sport'],['hrs','uren sport']])].filter(r=>!(r[2]??$(r[0]).value.trim()));
+ const real=$('mr').checked,need=[['sm','geslacht',$('sm').checked||$('sv').checked],['yr','leeftijd'],['cm','lengte'],['kg','gewicht'],...(real?[['kg0','startgewicht'],['wk','aantal weken'],['eat','gegeten calorieën']]:[['hrs','uren sport'],['job','je dag zonder sport']])].filter(r=>!(r[2]??$(r[0]).value.trim()));
  const lim={kg:[35,300,'Vul een gewicht in tussen 35 en 300 kg.'],cm:[130,230,'Vul een lengte in tussen 130 en 230 cm.'],yr:[18,100,'Deze formules gelden voor volwassenen van 18 tot 100 jaar.'],...(real?{kg0:[35,300,'Vul een startgewicht in tussen 35 en 300 kg.'],wk:[3,104,'Vul 3 tot 104 weken in.'],eat:[800,7000,'Vul 800 tot 7000 kcal per dag in.']}:{hrs:[0,30,'Vul 0 tot 30 uren sport per week in.']})};
  const wrong=Object.keys(lim).filter(i=>$(i).value.trim()&&!(num(i)>=lim[i][0]&&num(i)<=lim[i][1])),seen=wrong.filter(i=>touched.has(i));
  ['kg','cm','yr','hrs','kg0','wk','eat'].forEach(i=>seen.includes(i)?$(i).setAttribute('aria-invalid','true'):$(i).removeAttribute('aria-invalid'));set('ferr',seen.map(i=>lim[i][2]).join(' '));
@@ -226,10 +232,10 @@ function calc(){
  if(!bad&&C<0)msg.push('Eiwit en vet vullen al je calorieën. Verlaag er één.');else if(!bad&&C<w*2)msg.push('Weinig koolhydraten over. Train je zwaar, kies dan minder vet of een rustiger tempo.');
  set('warn',bad?'':msg.join(' '));set('name',g.n);
  set('sub',bad||(two&&k==='L'?'Berekend op je gewicht van nu. Vul na fase 1 je nieuwe gewicht in.':`Onderhoud is ongeveer ${Math.round(tdee/10)*10} kcal per dag.${$('mr').checked?'':' Dit is een schatting: 10% hoger of lager is normaal.'}`));
- $('kc').innerHTML=bad?'':`${K} kcal<small>per dag</small>`;
+ $('kc').innerHTML=bad?'':`${K} kcal<small>per dag</small>`;
  $('bt').innerHTML=bad?(need.length?`${need.length===1?'Nog 1 veld':`Nog ${need.length} velden`}: ${need[0][1]}${need.length>1?' …':''}`:'Kijk je gegevens na'):`<strong>${K} kcal</strong>${C<0?'Kijk je instellingen na':[[P,'p','eiwitten'],[C,'c','koolhydraten'],[F,'f','vetten']].map(m=>`<i style="--k:var(--${m[1]})" aria-label="${m[0]} g ${m[2]}">${m[0]} g</i>`).join('')}`;set('bb',bad?(need.length?'Vul in':'Toon'):'Resultaat');
  box(bad||C<0?[0,0,0]:[P*4,C*4,F*9],[P,C,F]);
- const kw=d*7/KG;$('facts').innerHTML=bad?'':[['Vezels',`minstens ${V} g`],['Verwacht per week',Math.abs(kw)<.02?'gewicht blijft gelijk':`ca. ${sg(kw,2)} kg`],['Tegenover onderhoud',Math.round(d)?`${sg(d)} kcal`:'evenveel']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+ const kw=d*7/KG;$('facts').innerHTML=bad?'':[['Vezels',`minstens ${V} g`],['Verwacht per week',Math.abs(kw)<.02?'ongeveer gelijk':`ca. ${sg(kw,2)} kg`],['Tegenover onderhoud',Math.round(d)?`${sg(d)} kcal`:'0 kcal']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
  const nw=[K,P,C,F];
  const any=[0,1,2,3].some(i=>num('n'+i)>=0);$('cmp').hidden=!any;$('ch').hidden=any;
  $('ct').innerHTML=['Kcal','Eiwitten (g)','Koolhydraten (g)','Vetten (g)'].map((n,i)=>{const z=num('n'+i),ok=!bad&&nw[i]>=0;return`<tr><td>${n}</td><td>${ok?nw[i]:'?'}</td><td>${z>=0?nl(z,0):'?'}</td><td>${ok&&z>=0?sg(nw[i]-Math.round(z)):'?'}</td></tr>`}).join('');
