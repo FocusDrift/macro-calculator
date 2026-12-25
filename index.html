@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calorie en macro calculator</title>
+<meta name="description" content="Bereken je calorieën, eiwitten, koolhydraten en vetten op maat van je doel: vet verliezen, spieren opbouwen, lean bulk of gewicht houden.">
+<meta property="og:title" content="Calorie en macro calculator">
+<meta property="og:description" content="Calorieën en macro’s op maat van je doel, met bronnen.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f4fbf'/%3E%3Ccircle cx='16' cy='16' r='11' fill='%23fff'/%3E%3Cpath d='M16 16V8a8 8 0 0 1 7 12z' fill='%23ef6a55'/%3E%3Cpath d='M16 16l7 4a8 8 0 0 1-15-4z' fill='%23ffc93c'/%3E%3Cpath d='M16 16H8a8 8 0 0 1 8-8z' fill='%238aa83f'/%3E%3C/svg%3E">
+<style>
+@font-face{font-family:Figtree;src:url(fonts/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+@font-face{font-family:Gabarito;src:url(fonts/gabarito.woff2) format("woff2");font-weight:400 900;font-display:swap}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14161d);--ink:light-dark(#171a24,#f3f4f8);--soft:light-dark(#565c6e,#b3b9ca);--line:light-dark(#cfd4e0,#3a4052);--field:light-dark(#f3f5fa,#212533);--cloth:light-dark(#1f4fbf,#1b419c);--sel:light-dark(#1f4fbf,#7ea2ff);--selt:light-dark(#fff,#10131b);--p:#ef6a55;--c:#ffc93c;--f:#8aa83f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:Gabarito,Figtree,sans-serif;font-weight:800;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,48px)}h2{font-size:26px;margin-bottom:14px}
+p{margin:0;max-width:66ch}small,.soft{color:var(--soft);font-size:14px}
+.goals,.data,.more{padding:28px 16px}
+.more{max-width:1240px;margin:auto;display:grid;gap:44px}
+fieldset{border:0;padding:0;margin:20px 0 0}legend,.lb{font-weight:700;padding:0;margin-bottom:8px;display:block}
+.opts{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:8px}
+.opts label{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:48px;padding:8px 12px;background:var(--field);border:2px solid transparent;border-radius:10px;font-weight:600;line-height:1.25;cursor:pointer}
+.opts small{font-weight:400;margin-top:2px}
+.opts input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts label:has(:checked){background:var(--sel);color:var(--selt)}.opts label:has(:checked) small{color:inherit}
+.opts label:has(:focus-visible),input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.f label{font-weight:600;font-size:15px;display:flex;flex-direction:column;justify-content:flex-end}
+input[type=text],select{font:600 18px Figtree,sans-serif;width:100%;min-height:48px;margin-top:4px;padding:6px 12px;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:10px}
+[hidden]{display:none!important}
+.note{margin-top:14px;padding:12px 14px;border-radius:10px;background:light-dark(#fff1c4,#4a3a0c);color:var(--ink)}.note:empty{display:none}
+.res{background:var(--cloth);color:#fff;padding:28px 16px 32px}
+.res .in{max-width:520px;margin:auto}
+.res .soft{color:#dbe5ff}
+.res .opts{margin:14px 0 0}.res .opts label{background:#ffffff26}.res .opts small{color:inherit}.res .opts label:has(:checked){background:#fff;color:#171a24}
+svg{display:block;width:min(100%,330px);margin:14px auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+#out td{padding:8px 0;border-top:1px solid #ffffff40;font-size:18px}
+#out td:first-child{font:800 26px/1.2 Gabarito,sans-serif;width:50%;white-space:nowrap}
+#out tr:first-child td{border:0}#out tr:first-child td:first-child{font-size:clamp(30px,8.5vw,38px)}
+#out i{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-1px}
+#exp{margin-top:14px}
+#cmp th,#cmp td{padding:10px 4px;text-align:right;border-bottom:1px solid var(--line)}#cmp th:first-child,#cmp td:first-child{text-align:left;padding-left:0}
+#cmp th{font-size:14px;vertical-align:bottom}#cmp td:nth-child(2){font-weight:700}
+.two{display:grid;gap:44px}
+ol{list-style:none;margin:0;padding:0}ol li{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:10px 0;border-bottom:1px solid var(--line)}ol b{font-size:18px;text-align:right;white-space:nowrap}ol small{grid-column:1/-1}
+ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px 32px}
+a{color:var(--sel);font-weight:600}
+@media(min-width:680px){.two{grid-template-columns:1fr 1fr}.goals,.data,.more{padding-inline:28px}}
+@media(min-width:900px){main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr}.res{grid-column:2;grid-row:1/3;padding-top:40px}.res .in{position:sticky;top:24px}.goals{padding-top:40px}.goals,.data{width:100%;max-width:620px;justify-self:end}}
+</style></head><body>
+<main>
+<section class="goals"><h1>Calorieën en macro’s op maat van je doel</h1>
+<fieldset><legend>Wat is je doel? Kies er één of combineer.</legend><div class="opts">
+<label><input type="checkbox" id="gF" checked>Vet verliezen<small>Kracht en spieren behouden</small></label>
+<label><input type="checkbox" id="gM">Spieren opbouwen<small>Vlot aankomen toegelaten</small></label>
+<label><input type="checkbox" id="gL">Lean bulk<small>Traag groeien, weinig vet</small></label>
+<label><input type="checkbox" id="gH">Gewicht houden<small>Rond je onderhoud eten</small></label></div></fieldset>
+<p class="note" id="combo" role="status"></p>
+<fieldset id="tempo"><legend>Tempo</legend><div class="opts" style="--n:3">
+<label><input type="radio" name="t" id="t0">Rustig<small id="s0"></small></label><label><input type="radio" name="t" id="t1" checked>Normaal<small id="s1"></small></label><label><input type="radio" name="t" id="t2">Snel<small id="s2"></small></label></div></fieldset></section>
+<section class="res"><div class="in"><h2 id="name"></h2><p class="soft" id="sub"></p>
+<div class="opts" id="ph" role="group" aria-label="Fase" hidden><label><input type="radio" name="ph" id="ph1" checked>Fase 1<small>Eerst vet verliezen</small></label><label><input type="radio" name="ph" id="ph2">Fase 2<small>Daarna lean bulk</small></label></div>
+<svg id="plate" viewBox="0 0 330 280" role="img" aria-label="Bord met de verdeling van je calorieën"></svg>
+<table aria-label="Resultaat per dag"><tbody id="out"></tbody></table><p id="exp" class="soft"></p><p id="go" style="margin-top:14px" hidden><a href="#gegevens" style="color:#fff">Gegevens invullen</a></p><p class="note" id="warn" role="status"></p></div></section>
+<section class="data" id="gegevens"><h2>Jouw gegevens</h2>
+<div class="opts" role="group" aria-label="Geslacht"><label><input type="radio" name="s" id="sm">Man</label><label><input type="radio" name="s" id="sv">Vrouw</label></div><p class="soft" id="sx" style="margin-top:8px"></p>
+<div class="f"><label>Gewicht (kg)<input type="text" inputmode="decimal" id="kg" autocomplete="off"></label><label>Lengte (cm)<input type="text" inputmode="decimal" id="cm" autocomplete="off"></label><label>Leeftijd<input type="text" inputmode="numeric" id="yr" autocomplete="off"></label></div>
+<fieldset><legend>Onderhoud bepalen</legend><div class="opts"><label><input type="radio" name="m" id="me" checked>Schatten<small>Op basis van activiteit</small></label><label><input type="radio" name="m" id="mr">Uit mijn resultaten<small>Nauwkeuriger, na 3+ weken</small></label></div></fieldset>
+<div id="est"><div class="f" style="grid-template-columns:minmax(0,1fr)"><label>Je dag zonder sport<select id="job"><option value="">Kies wat het best past</option><option value="1.4">Zittend werk, weinig stappen</option><option value="1.5">Zittend werk, dagelijks een uur wandelen</option><option value="1.6">Vooral staand of rondlopend werk</option><option value="1.9">Zwaar fysiek werk</option></select></label><label>Uren sport per week<input type="text" inputmode="decimal" id="hrs" autocomplete="off"></label></div><p class="soft" style="margin-top:8px">Tel enkel de tijd dat je echt beweegt, zonder pauzes. Twijfel je, kies dan de laagste optie.</p></div>
+<div id="real" hidden><div class="f"><label>Startgewicht (kg)<input type="text" inputmode="decimal" id="kg0" autocomplete="off"></label><label>Aantal weken<input type="text" inputmode="decimal" id="wk" autocomplete="off"></label><label>Gemiddeld gegeten (kcal)<input type="text" inputmode="numeric" id="eat" autocomplete="off"></label></div><p class="soft" style="margin-top:8px">Vul in wat je echt at, niet je doel. In de eerste week verlies je vooral vocht: reken die liefst niet mee.</p></div>
+<div class="f"><label>Eiwit<select id="pp"><option value="">Volgens doel</option><option value="1.6">1,6 g per kg</option><option value="1.8">1,8 g per kg</option><option value="2">2,0 g per kg</option><option value="2.2">2,2 g per kg</option><option value="2.4">2,4 g per kg</option></select></label><label>Vet<select id="fp"><option value="20">20% van kcal</option><option value="25" selected>25% van kcal</option><option value="30">30% van kcal</option><option value="35">35% van kcal</option></select></label></div></section>
+</main>
+<div class="more">
+<div class="two"><section><h2>Vergelijk met wat je nu eet</h2><p class="soft" id="ch">Vul hieronder je huidige calorieën en macro’s in om het verschil te zien.</p><table id="cmp"><thead><tr><th>Per dag</th><th>Nieuw</th><th>Nu</th><th>Verschil</th></tr></thead><tbody id="ct"></tbody></table>
+<div class="f"><label>Nu kcal<input placeholder="Optioneel" type="text" inputmode="numeric" id="n0" autocomplete="off"></label><label>Nu eiwit (g)<input type="text" inputmode="numeric" id="n1" autocomplete="off"></label><label>Nu koolh. (g)<input type="text" inputmode="numeric" id="n2" autocomplete="off"></label><label>Nu vet (g)<input type="text" inputmode="numeric" id="n3" autocomplete="off"></label></div>
+<p id="cur" class="note"></p></section>
+<section><h2>Zo is het berekend</h2><ol id="how"></ol></section></div>
+<section><h2>Waarop dit steunt</h2><ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/12963943/">Mifflin-St Jeor voor je rustverbruik</a><br>In een vergelijking bij 130 volwassenen zat 78% binnen 10% van de gemeten waarde. Bij <a href="https://pubmed.ncbi.nlm.nih.gov/37632665/">atleten</a> is de formule minder betrouwbaar.</li>
+<li><a href="https://www.efsa.europa.eu/sites/default/files/2017_09_DRVs_summary_report.pdf">Activiteit volgens EFSA</a> en <a href="https://www.fao.org/4/y5686e/y5686e07.htm">FAO</a><br>Zittend werk zonder sport begint bij 1,4. Elke dag een uur stevig bewegen verhoogt de factor met zo’n 0,2. De calculator rekent je sporturen naar verhouding om, dat is een eigen vertaling.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4033492">Vet verliezen: 0,5 tot 1% per week</a><br>In een aangehaalde studie bij atleten won de trage groep (0,7% per week) spiermassa, de snelle (1,4%) niet. Hier: 0,25, 0,5 of 0,75%.</li>
+<li><a href="https://www.strongerbyscience.com/muscle-caloric-deficit/">Vet verliezen én opbouwen</a><br>Een tekort van zo’n 500 kcal remt spiergroei gemiddeld volledig af. Daarom houdt de combinatie het tekort klein. De 5, 10 of 15% is een eigen vertaling, geen norm.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6680710">Spieren opbouwen en lean bulk</a><br>Overschot van 10 tot 20% voor beginners en halfgevorderden, 5 tot 10% voor gevorderden. Vet: 20 tot 35% van je calorieën.</li>
+<li><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5867436/">Eiwit: 1,6 tot 2,2 g per kg</a><br>Boven 1,62 g per kg werd gemiddeld geen extra spiergroei gevonden, met 2,2 als bovenkant van de marge. Bij een <a href="https://pubmed.ncbi.nlm.nih.gov/26817506/">groot tekort met zware training</a> deed 2,4 het beter dan 1,2.</li>
+<li><a href="https://www.efsa.europa.eu/en/press/news/nda100326">Vezels: minstens 25 g</a><br>De calculator neemt het hoogste van 25 g en 14 g per 1000 kcal.</li></ul></section>
+<p class="soft">Je gegevens blijven in je eigen browser en worden nergens naartoe gestuurd. Voor gezonde volwassenen, niet bij zwangerschap, borstvoeding, een eetstoornis of een medische aandoening: vraag dan een arts of diëtist. Elke uitkomst is een vertrekpunt. Weeg jezelf 2 tot 3 weken en stuur bij als je tempo afwijkt.</p>
+</div>
+<script>{
+const $=i=>document.getElementById(i),q=[...document.querySelectorAll('input,select')],set=(i,t)=>$(i).textContent=t;
+const num=i=>{const s=$(i).value.trim().replace(',','.');return /^\d*\.?\d+$|^\d+\.$/.test(s)?+s:NaN};
+const nl=(x,d=1)=>String(+(+x).toFixed(d)).replace('.',','),sg=(x,d=0)=>(x>0?'+':x<0?'−':'')+nl(Math.abs(x),d);
+const KG=7700,G={
+F:{n:'Vet verliezen',p:2,r:[.25,.5,.75],l:v=>`${nl(v,2)}% per week`},
+FM:{n:'Vet verliezen en spieren opbouwen',p:2.2,a:[-5,-10,-15],l:v=>`−${-v}% kcal`},
+M:{n:'Spieren opbouwen',p:1.8,a:[10,15,20],l:v=>`+${v}% kcal`},
+L:{n:'Lean bulk',p:1.8,a:[5,7.5,10],l:v=>`+${nl(v)}% kcal`},
+H:{n:'Gewicht houden',p:1.6,a:[0,0,0],l:()=>'0% kcal'},
+HM:{n:'Opbouwen op gewicht',p:2,a:[0,0,0],l:()=>'0% kcal'}};
+function goal(){const f=$('gF').checked,m=$('gM').checked,l=$('gL').checked,h=$('gH').checked,two=f&&l;let k,c='';
+ if(two){k=$('ph2').checked?'L':m?'FM':'F';c='Vet verliezen vraagt een tekort en een lean bulk een overschot. Dat kan niet tegelijk, dus krijg je twee fases na elkaar.'}
+ else if(f&&m){k='FM';c='Dit heet body recomposition. Het lukt vooral als je nieuw bent met krachttraining of een hoger vetpercentage hebt. De weegschaal beweegt traag.'}
+ else if(m&&l){k='L';c='Allebei een overschot. Lean bulk is de tragere versie, dus die telt hier.'}
+ else if(h&&m){k='HM';c='Je eet op onderhoud en laat training het werk doen. Reken op trage vooruitgang.'}
+ else k=f?'F':m?'M':l?'L':'H';
+ return{k,c,two}}
+function pie(v){let a=-Math.PI/2;const X=165,Y=140,R=96,s=v.reduce((x,y)=>x+y,0)||1,cl=['--p','--c','--f'],P=(t,r)=>`${(X+Math.cos(t)*r).toFixed(1)} ${(Y+Math.sin(t)*r).toFixed(1)}`;let t='';
+ const w=v.map((x,i)=>{const b=a+x/s*2*Math.PI*.9999,m=(a+b)/2,d=`M${X} ${Y}L${P(a,R)}A${R} ${R} 0 ${b-a>Math.PI?1:0} 1 ${P(b,R)}Z`;a=b;const [lx,ly]=P(m,64).split(' ');if(x/s>.07)t+=`<text x="${lx}" y="${+ly+6}" text-anchor="middle" font-size="17" font-weight="700" fill="#171a24">${Math.round(x/s*100)}%</text>`;return`<path d="${d}" fill="var(${cl[i]})" stroke="#fff" stroke-width="4" stroke-linejoin="round"/>`}).join('');
+ const fork=`<path d="M8 62v36q0 12 9 14v104q0 7 5 7t5-7V112q9-2 9-14V62h-5v32h-6V62h-6v32h-6V62z" fill="#e4ebfb"/>`,knife=`<path d="M303 223V62q18 12 18 58 0 24-7 28v75q0 7-5.500 7t-5.500-7z" fill="#e4ebfb"/>`;
+ $('plate').innerHTML=`<circle cx="169" cy="148" r="126" fill="#0002"/>${fork}${knife}<circle cx="165" cy="140" r="126" fill="#fff"/><circle cx="165" cy="140" r="107" fill="#eef1f8"/>${w}${t}`}
+function calc(){
+ const{k,c,two}=goal();let g=G[k];const w=num('kg'),h=num('cm'),y=num('yr'),ti=[0,1,2].find(i=>$('t'+i).checked)??1;
+ set('combo',c);$('tempo').hidden=!!g.a&&!g.a[1];$('ph').hidden=!two;$('real').hidden=!$('mr').checked;$('est').hidden=$('mr').checked;
+ 
+ [0,1,2].forEach(i=>set('s'+i,g.l((g.r||g.a)[i])));
+ const ms=[];if(!$('sm').checked&&!$('sv').checked)ms.push('geslacht');if(!$('kg').value.trim())ms.push('gewicht');if(!$('cm').value.trim())ms.push('lengte');if(!$('yr').value.trim())ms.push('leeftijd');if(!$('mr').checked){if(!$('job').value)ms.push('je dag zonder sport');if(!$('hrs').value.trim())ms.push('uren sport')}
+ const hv=num('hrs'),err=ms.length?'Nog nodig voor je resultaat: '+ms.join(', ')+'.':!$('mr').checked&&!(hv>=0&&hv<=30)?'Vul 0 tot 30 uren sport per week in.':!(w>=35&&w<=300)?'Vul een gewicht in tussen 35 en 300 kg.':!(h>=130&&h<=230)?'Vul een lengte in tussen 130 en 230 cm.':!(y>=18&&y<=100)?'Deze formules gelden voor volwassenen vanaf 18 jaar.':'';
+ const bmr=10*w+6.25*h-5*y+($('sm').checked?5:-161),job=+$('job').value,hr=num('hrs'),man=$('sm').checked,sex=man||$('sv').checked,pal=Math.min(2.4,job+hr*.2/7); set('sx',!sex||!$('mr').checked&&!(job&&hr>=0)?'':$('mr').checked?'Je onderhoud komt uit je eigen resultaten, dus het geslacht verandert de calorieën niet.':`Bij hetzelfde gewicht, lengte en leeftijd rekent de formule voor ${$('sm').checked?'een man':'een vrouw'} ${Math.round(166*pal)} kcal onderhoud per dag ${$('sm').checked?'meer dan voor een vrouw':'minder dan voor een man'}.`);let tdee=bmr*pal,e2='',src=`rust × ${nl(pal,2)}: ${nl(job)} voor je dag, ${nl(pal-job,2)} voor sport`;const msg=[];
+ if($('mr').checked){const a=num('kg0'),n=num('wk'),e=num('eat');if(!(a>=35&&a<=300&&n>=3&&n<=104&&e>=800&&e<=7000))e2='Vul je startgewicht, minstens 3 weken en je gemiddelde calorieën in.';else{tdee=e+(a-w)*KG/(n*7);src=`${nl(e)} kcal gegeten, ${sg(w-a,1)} kg in ${nl(n)} weken`;const q=tdee/bmr;if(q<1.1||q>2.5)msg.push('Je onderhoud uit je resultaten is onwaarschijnlijk. Kijk het aantal weken en je calorieën na.')}}
+ const bad=err||e2;let thin=false;
+ if(!bad&&k[0]==='F'&&w/(h/100)**2<18.5){thin=true;g=G.H}
+ const v=(g.r||g.a)[ti],d=bad?0:g.r?-w*v/100*KG/7:tdee*v/100,K=Math.round(tdee+d),pk=+$('pp').value||g.p,P=Math.round(w*pk),F=Math.round(Math.max(K*$('fp').value/100/9,w*.5)),C=Math.round((K-P*4-F*9)/4),V=Math.round(Math.max(25,K*.014));
+ if(thin)msg.push('Je BMI ligt onder 18,5. Dan is afvallen niet aangewezen, dus zie je je onderhoud. Bespreek het met een arts of diëtist.');
+ if(!bad&&K<bmr*1.1&&d<0)msg.push('Dit ligt dicht bij of onder je rustverbruik. Kies een rustiger tempo of laat je begeleiden.');
+ if(!bad&&C<0)msg.push('Eiwit en vet vullen al je calorieën. Verlaag er één.');else if(!bad&&C<w*2)msg.push('Weinig koolhydraten over. Train je zwaar, kies dan minder vet of een rustiger tempo.');
+ set('warn',bad||msg.join(' '));$('go').hidden=!bad;$('plate').toggleAttribute('hidden',!!bad);$('out').parentNode.hidden=!!bad;set('name',g.n);
+ set('sub',bad?'Nog niet alles is ingevuld.':two&&k==='L'?'Berekend op je gewicht van nu. Vul na fase 1 je nieuwe gewicht in.':`Onderhoud is ongeveer ${Math.round(tdee/10)*10} kcal per dag.${$('mr').checked?'':' Dit is een schatting: 10% hoger of lager is normaal.'}`);
+ const x=(t,u)=>bad||(t<0)?'?':t+' '+u,o=[[x(K,'kcal'),'Calorieën'],[x(P,'g'),'Eiwitten','p'],[x(C,'g'),'Koolhydraten','c'],[x(F,'g'),'Vetten','f'],[x(V,'g'),'Vezels, minstens']];
+ $('out').innerHTML=o.map(r=>`<tr><td>${r[0]}</td><td>${r[2]?`<i style="background:var(--${r[2]})"></i>`:''}${r[1]}</td></tr>`).join('');
+ pie(bad||C<0?[1,1,1].map(()=>0):[P*4,C*4,F*9]);
+ const kw=d*7/KG;set('exp',bad?'':Math.abs(kw)<.02?'Verwacht: je gewicht blijft ongeveer gelijk.':`Verwacht: ongeveer ${sg(kw,2)} kg per week (${sg(d)} kcal per dag).`);
+ const nw=[K,P,C,F];
+ const any=[0,1,2,3].some(i=>num('n'+i)>=0);$('cmp').hidden=!any;$('ch').hidden=any;
+ $('ct').innerHTML=['Kcal','Eiwitten (g)','Koolhydraten (g)','Vetten (g)'].map((n,i)=>{const z=num('n'+i),ok=!bad&&nw[i]>=0;return`<tr><td>${n}</td><td>${ok?nw[i]:'?'}</td><td>${z>=0?nl(z,0):'?'}</td><td>${ok&&z>=0?sg(nw[i]-Math.round(z)):'?'}</td></tr>`}).join('');
+ const now=num('n0'),cw=(now-tdee)*7/KG;set('cur',bad||!(now>0)?'':Math.abs(cw)<.05?`Met je huidige ${nl(now,0)} kcal blijf je volgens deze berekening ongeveer op gewicht.`:`Met je huidige ${nl(now,0)} kcal zou je volgens deze berekening ongeveer ${nl(Math.abs(cw),2)} kg per week ${cw<0?'afvallen':'aankomen'}. Klopt dat niet met je weegschaal, volg dan de weegschaal.`);
+ $('how').innerHTML=bad?`<li>${bad}</li>`:[['Rustverbruik',Math.round(bmr)+' kcal',`10 × ${nl(w)} kg + 6,25 × ${nl(h)} cm − 5 × ${nl(y)} jaar ${$('sm').checked?'+ 5':'− 161'}`],['Onderhoud',Math.round(tdee)+' kcal',src],['Aanpassing voor je doel',sg(d)+' kcal',g.r?`${nl(v,2)}% van je gewicht per week, 7700 kcal per kg`:`${sg(v,1)}% van je onderhoud`],['Eiwitten',P+' g',`${nl(pk)} g × ${nl(w)} kg`],['Vetten',F+' g',`${$('fp').value}% van je calorieën, minstens 0,5 g per kg`],['Koolhydraten',C<0?'?':C+' g','wat overblijft, gedeeld door 4']].map(r=>`<li><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></li>`).join('');
+ try{localStorage.setItem('calculator',JSON.stringify(Object.fromEntries(q.map(e=>[e.id,/radio|box/.test(e.type)?e.checked:e.value]))))}catch{}
+}
+try{const s=JSON.parse(localStorage.getItem('calculator')||'null');
+ if(s)q.forEach(e=>{const v=s[e.id];if(typeof v==='boolean')e.checked=v;else if(typeof v==='string')e.value=v})}catch{}
+let auto=false;
+document.addEventListener('input',e=>{const i=e.target.id;
+ if(i==='gM'&&e.target.checked&&auto)$('gH').checked=false;
+ if(/^g[FMLH]$/.test(i))auto=false;
+ if(i==='gH'&&$('gH').checked)$('gF').checked=$('gL').checked=false;
+ if((i==='gF'||i==='gL')&&e.target.checked)$('gH').checked=false;
+ if(/^g[FMLH]$/.test(i)){if(!['gF','gM','gL','gH'].some(j=>$(j).checked)){$('gH').checked=true;auto=true}$('ph1').checked=true}
+ calc()});
+calc();
+}</script>
+</body></html>
