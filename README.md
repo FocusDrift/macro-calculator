@@ -5,7 +5,7 @@ Berekent calorieën, eiwitten, koolhydraten, vetten en vezels op maat van je doe
 - Eén statische pagina: `index.html`. Geen build, geen server, geen tracking.
 - Ingevulde gegevens blijven in de browser van de bezoeker (localStorage).
 - Bronnen en aannames staan onderaan de pagina.
-- Lettertypes Figtree en Gabarito: SIL Open Font License, zie `fonts/`.
+- Lettertype Archivo: SIL Open Font License, zie `fonts/`.
 
 ## Online zetten met GitHub Pages
 
